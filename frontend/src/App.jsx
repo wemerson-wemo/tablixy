@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"; //React Hooks UseState speichert Da
 function App() {
   const [menu, setMenu] = useState([]);
   const [order, setOrder] = useState([]);
+  const [message, setMessage] = useState("");
 
   useEffect(() => {
     fetch("http://localhost:8080/api/menu") //Java Endpoint
@@ -12,7 +13,8 @@ function App() {
   }, []);
 
   const addToOrder = (item) => {
-    setOrder([...order, item]);
+    setOrder((prevOrder) => [...prevOrder, item]);
+    setMessage("");
   };
 
   const sendOrder = () => {
@@ -27,6 +29,7 @@ function App() {
       .then(data => {
           console.log(data);
           setOrder([]); //Bestellung leeren
+          setMessage("Bestellung erfolgreich gesendet!")
       });
   };
 
@@ -50,7 +53,10 @@ function App() {
           </li>
         ))}
       </ul>
-      <button onClick={sendOrder}>Bestellung senden</button>
+      <button onClick={sendOrder} disabled={order.length === 0}>
+          Bestellung senden
+      </button>
+      <p>{message}</p>
     </div>
   );
 }
